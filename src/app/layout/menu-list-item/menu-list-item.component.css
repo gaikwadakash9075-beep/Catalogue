@@ -1,0 +1,78 @@
+/* Styling for the individual menu item */
+.menu-list-item {
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.home,
+.products,
+.about-us,
+.contact-us {
+    display: none;
+}
+
+
+
+
+/* child routes menu */
+.appmenulistitem {
+    margin-left: 20px;
+}
+
+/* Change background color when hovering */
+.menu-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Icon style for the menu item */
+.routeIcon {
+    font-size: 20px;
+    color: #fff;
+}
+
+mat-icon {
+    height: 18px !important;
+}
+
+/* Style for text inside menu items */
+.text-responsive-name {
+    flex-grow: 1;
+    margin-left: 12px;
+}
+
+.twistie-separator {
+    flex-grow: 1;
+}
+
+/* Style for the indicator icon when the menu item has children */
+.mat-icon.menu-twistie {
+    font-size: 20px;
+    margin-left: 8px;
+    color: #fff;
+}
+
+.mat-icon {
+    height: 18px;
+    width: 35px;
+}
+
+.routeDisplayIcon,
+.routeDisplayName {
+    color: lightgrey;
+}
+
+@media (max-width: 960px) {
+
+    .home,
+    .products,
+    .about-us,
+    .contact-us {
+        display: inline-flex !important;
+    }
+}

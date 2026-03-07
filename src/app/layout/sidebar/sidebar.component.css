@@ -1,0 +1,124 @@
+/* sidebar.component.css */
+.sidenav-container {
+    height: 92%;
+}
+
+.sidenav {
+    /* display: none !important; */
+    width: 270px;
+    background-color: #2d3e50;
+    color: #fff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+mat-expansion-panel-header {
+    padding-left: 16px;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+mat-expansion-panel {
+    padding-left: 0px;
+    color: #fff;
+    background-color: #2d3e50 !important;
+}
+
+/* mat-mdc-list-item-unscoped-content" */
+::ng-deep .mdc-list-item__primary-text {
+    padding-bottom: 5px;
+    color: #fff !important;
+}
+
+/* Avatar and user info section */
+.avatar {
+    margin-top: 16px;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+
+.userName {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.designation {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Container: Page-level content wrapper */
+.app-sidenav-content-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Main content fills remaining space */
+.main-content {
+    flex: 1;
+    padding: 0px 0;
+}
+
+
+/* Ultra-wide screens */
+@media (min-width:1920px) {
+    .app-sidenav-content-container {
+        max-width: 1600px;
+        padding: 0 2rem;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .app-sidenav-content-container {
+        width: 95%;
+    }
+}
+
+/* show side-nav menu */
+@media (max-width: 960px) {
+    .sidenav {
+        display: flex !important;
+    }
+}
+
+/* Responsiveness for the menu */
+@media (max-width: 768px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .app-sidenav-content-container {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .sidenav {
+        width: 100%;
+    }
+
+    .menu-list-item {
+        padding: 10px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width:480px) {
+    .app-sidenav-content-container {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    html {
+        font-size: 13px;
+    }
+}

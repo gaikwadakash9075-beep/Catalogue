@@ -1,0 +1,91 @@
+<mat-tab-group mat-stretch-tabs class="custom-tabs">
+  <!-- Equipment Tab -->
+  <mat-tab label="Equipment (1)">
+    <div class="layout-container">
+
+      <!-- Sidebar -->
+      <aside class="sidebar mat-elevation-z2">
+        <h6 class="sidebar-title">Refine Results</h6>
+        <mat-divider></mat-divider>
+        <mat-selection-list>
+          <mat-checkbox>Global Search</mat-checkbox>
+          <mat-checkbox>Exact Match</mat-checkbox>
+          <!-- <mat-list-option>
+            <mat-checkbox>Global Search</mat-checkbox>
+          </mat-list-option>
+          <mat-list-option>
+            <mat-checkbox>Exact Match</mat-checkbox>
+          </mat-list-option> -->
+        </mat-selection-list>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- Equipment Info -->
+        <section class="equipment-info mat-elevation-z2">
+          <div class="info-block">
+            <mat-icon color="primary">build_circle</mat-icon>
+            <div>
+              <strong>Equipment</strong>
+              <p>{{equipment.engineMake | uppercase}}</p>
+            </div>
+          </div>
+          <div class="info-block">
+            <mat-icon color="primary">settings</mat-icon>
+            <div>
+              <strong>Engine</strong>
+              <p>{{equipment.engine_Model | uppercase }}</p>
+            </div>
+          </div>
+          <div class="info-block">
+            <mat-icon color="primary">bolt</mat-icon>
+            <div>
+              <strong>Equipment Type</strong>
+              <p>{{equipment.equipment_Type | uppercase}}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Parts Grid -->
+        <section class="parts-list">
+          <mat-card *ngFor="let part of parts" class="part-card mat-elevation-z4">
+            <div class="part-top">
+              <!-- Image -->
+              <div class="part-img">
+                <img [src]="part.image" alt="{{ part.name }}" />
+              </div>
+
+              <!-- Details -->
+              <div class="part-details">
+                <h4>{{ part.name }}</h4>
+                <p class="description">{{ part.details }}</p>
+              </div>
+
+              <!-- Qty -->
+              <div class="part-qty">
+                <span class="qty-label">Qty Per Equipment &nbsp;</span>
+                <span class="qty-value">{{ part.qty }}</span>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="part-actions">
+              <button mat-stroked-button color="primary" class="add-btn">
+                <mat-icon>shopping_cart</mat-icon> Add to Quote
+              </button>
+              <button mat-flat-button class="contact-btn">
+                <mat-icon>support_agent</mat-icon> Contact Us
+              </button>
+            </div>
+          </mat-card>
+        </section>
+
+      </main>
+    </div>
+  </mat-tab>
+
+  <!-- Other Tabs -->
+  <mat-tab label="Fleetguard Parts (0)"></mat-tab>
+  <mat-tab label="Competitor Parts (0)"></mat-tab>
+</mat-tab-group>

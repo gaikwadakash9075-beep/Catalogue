@@ -1,0 +1,236 @@
+<div class="product-details-container" *ngIf="isPartDeatilsAvailable">
+    <mat-card class="part-card">
+        <div class="part-card-container">
+            <!-- Left: Product Image -->
+            <div class="part-image">
+                <img *ngIf="part.productImageURL" [src]="imageBaseURL+part.productImageURL" alt="Part Image" />
+                <img *ngIf="!part.productImageURL" src="../../../assets/images/imagenotavailable.png" alt="Part Image" />
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="part-details">
+                <h2 class="part-title">{{ part.partNumber | uppercase }}</h2>
+                <h4 class="part-number"><strong>{{ part.partName | uppercase}}</strong></h4>
+                <p class="part-benefits"><strong>Benefits:</strong> {{ part.benefits || 'N/A' | titleCase }}</p>
+                <p *ngIf="part.productComment" class="part-comment"><strong>Upgraded For: </strong>{{
+                    part.productComment | uppercase}}</p>
+                <div class="part-actions">
+                    <button mat-raised-button class="quote-btn">💼 Add to Quote</button>
+                </div>
+            </div>
+        </div>
+    </mat-card>
+
+    <!-- Tabs Section -->
+    <mat-tab-group>
+        <!-- Related Parts Tab -->
+        <mat-tab label="Related Parts 🛠️">
+            <div class="related-parts-container">
+                <h3 class="section-title">Related Parts</h3>
+
+                <div class="related-scroll">
+                    <div class="related-item" *ngFor="let part of relatedParts" (click)="goToPartDetails(part)">
+                        <div class="part-icon">
+                            <mat-icon>settings</mat-icon>
+                        </div>
+                        <div class="part-details">
+                            <h4>{{ part.related_Part_Name | titleCase }}</h4>
+                            <span class="part-number">{{ part.related_Part_Number | uppercase}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p *ngIf="relatedParts.length === 0">No Related-Parts details available for this product.</p>
+            </div>
+        </mat-tab>
+
+        <!-- Part Attributes Tab  -->
+        <mat-tab label="Part Attributes 🏷️">
+            <div class="attribute-table-container">
+                <h4>Attributes</h4>
+                <mat-divider></mat-divider>
+
+                <table mat-table [dataSource]="attributes" class="mat-elevation-z1 attributes-table">
+                    <!-- Attribute Key Column -->
+                    <ng-container matColumnDef="key">
+                        <th mat-header-cell *matHeaderCellDef>Attribute</th>
+                        <td mat-cell *matCellDef="let attr">{{ attr.key | titleCase }}</td>
+                    </ng-container>
+
+                    <!-- Attribute Value Column -->
+                    <ng-container matColumnDef="value">
+                        <th mat-header-cell *matHeaderCellDef>Value</th>
+                        <td mat-cell *matCellDef="let attr">{{ attr.value }}</td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="['key', 'value']"></tr>
+                    <tr mat-row *matRowDef="let row; columns: ['key', 'value']"></tr>
+                </table>
+            </div>
+        </mat-tab>
+
+        <!-- Cross Reference Tab-->
+        <mat-tab label="Cross Reference 🔗">
+            <div class="cross-reference-container">
+                <div class="header-row">
+                    <h1><strong>Cross Reference</strong></h1>
+                    <mat-form-field appearance="outline" class="search-field">
+                        <mat-label>Search</mat-label>
+                        <input matInput [(ngModel)]="crossRefFilterSearchText" placeholder="Type to filter..."
+                            (input)="crossRefFilter()" />
+                        <button mat-icon-button *ngIf="crossRefFilterSearchText" matSuffix
+                            (click)="clearCrossRefFilter()"><mat-icon>close</mat-icon></button>
+                    </mat-form-field>
+                </div>
+                <mat-divider></mat-divider>
+
+                <!-- this accordion is for mobile view -->
+                <mat-accordion>
+                    <mat-expansion-panel *ngFor="let crossRef of crossReference" class="cross-Ref-mobile-view">
+                        <mat-expansion-panel-header class="crossRef-panel-header">
+                            <div class="crossRef-header-item">Cross-Reference</div>
+                        </mat-expansion-panel-header>
+
+                        <div class="crossRef-panel-content">
+                            <div class="crossRef-content-item">{{ crossRef.manufacturer | titleCase }}</div>
+                            <div class="crossRef-content-item">{{ crossRef.manufacturer_Part_Number }}</div>
+                            <div class="crossRef-content-item">{{ crossRef.Notes }}</div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+
+                <table mat-table [dataSource]="filteredCrossRef" class="mat-elevation-z2 cross-reference-table"
+                    *ngIf="crossReference.length > 0">
+
+                    <!-- Manufacturer Column -->
+                    <ng-container matColumnDef="manufacturer">
+                        <th mat-header-cell *matHeaderCellDef> Manufacturer </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.manufacturer | uppercase}} </td>
+                    </ng-container>
+
+                    <!-- manufacturer_Part_Number Column -->
+                    <ng-container matColumnDef="manufacturer_Part_Number">
+                        <th mat-header-cell *matHeaderCellDef> Manufacturer Part # </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.manufacturer_Part_Number | uppercase }} </td>
+                    </ng-container>
+
+                    <!-- Notes Column -->
+                    <ng-container matColumnDef="Notes">
+                        <th mat-header-cell *matHeaderCellDef> Notes </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.Notes || '-' }} </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+
+                <p *ngIf="crossReference.length === 0">No Cross-Reference data available for this product.</p>
+            </div>
+        </mat-tab>
+
+        <!-- Equipment -->
+        <mat-tab label="Equipment 🧩">
+            <div class="equipment-container">
+                <div class="equipment-header-row">
+                    <h1><strong>Equipment Details</strong></h1>
+                    <mat-form-field appearance="outline" class="search-field">
+                        <mat-label>Search</mat-label>
+                        <input matInput [(ngModel)]="searchText" placeholder="Type to filter..."
+                            (input)="applyFilter()" />
+                        <button mat-icon-button *ngIf="searchText" matSuffix
+                            (click)="clearFilter()"><mat-icon>close</mat-icon></button>
+                    </mat-form-field>
+                </div>
+                <mat-divider></mat-divider>
+
+                <!-- this accordion is for mobile view -->
+                <mat-accordion>
+                    <mat-expansion-panel *ngFor="let eq of equipments" class="equipments-mobile-view">
+                        <!-- <mat-expansion-panel-header class="panel-header">
+                            <div class="header-item">Engine Make</div>
+                            <div class="header-item">Engine Model</div>
+                            <div class="header-item">Equipment</div>
+                            <div class="header-item">Equipment Type</div>
+                            <div class="header-item">Engine Emission Norms</div>
+                            <div class="header-item">Qty Per Equipment</div>
+                            <div class="header-item">View Parts</div>
+                        </mat-expansion-panel-header> -->
+
+                        <mat-expansion-panel-header class="panel-header">
+                            <div class="header-item">Equipments Details</div>
+                        </mat-expansion-panel-header>
+
+                        <div class="panel-content">
+                            <div class="content-item">{{ eq.engineMake | uppercase }}</div>
+                            <div class="content-item">{{ eq.engine_Model }}</div>
+                            <div class="content-item">{{ eq.equipment | uppercase }}</div>
+                            <div class="content-item">{{ eq.equipment_Type | uppercase }}</div>
+                            <div class="content-item">{{ eq.engine_Emission_Norms}}</div>
+                            <div class="content-item">{{ eq.qty_Per_Equipment }}</div>
+                            <div class="content-item">
+                                <a [routerLink]="['/view-equipment-parts']" class="view-link">View Parts »</a>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+
+                <!-- this table for destop view -->
+                <table mat-table [dataSource]="filteredEquipments" class="mat-elevation-z2 equipments-table"
+                    *ngIf="equipments.length > 0">
+                    <!-- equipment Column -->
+                    <ng-container matColumnDef="equipment">
+                        <th mat-header-cell *matHeaderCellDef> Equipment </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.equipment || '-' | uppercase }} </td>
+                    </ng-container>
+
+                    <!-- equipment_Type Column -->
+                    <ng-container matColumnDef="equipment_Type">
+                        <th mat-header-cell *matHeaderCellDef> EquipmentType </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.equipment_Type | uppercase }} </td>
+                    </ng-container>
+
+                    <!-- engine_Model Column -->
+                    <ng-container matColumnDef="engine_Model">
+                        <th mat-header-cell *matHeaderCellDef> EngineModel </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.engine_Model || '-' | uppercase }} </td>
+                    </ng-container>
+
+                    <!-- engineMake Column -->
+                    <ng-container matColumnDef="engineMake">
+                        <th mat-header-cell *matHeaderCellDef> EngineMake </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.engineMake | uppercase }} </td>
+                    </ng-container>
+
+                    <!-- qty_Per_Equipment Column -->
+                    <ng-container matColumnDef="qty_Per_Equipment">
+                        <th mat-header-cell *matHeaderCellDef> Qty_Per_Equipment </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.qty_Per_Equipment || '-' }} </td>
+                    </ng-container>
+
+                    <!-- engine_Emission_Norms Column -->
+                    <ng-container matColumnDef="engine_Emission_Norms">
+                        <th mat-header-cell *matHeaderCellDef> Engine_Emission_Norms </th>
+                        <td mat-cell *matCellDef="let element"> {{ element.engine_Emission_Norms || '-' | uppercase}} </td>
+                    </ng-container>
+
+                    <!-- View Parts Column -->
+                    <ng-container matColumnDef="view_Parts">
+                        <th mat-header-cell *matHeaderCellDef> View_Parts </th>
+                        <td mat-cell *matCellDef="let element"><button mat-icon-button color="accent"
+                                (click)="viewEquipment(element)"
+                                matTooltip="View Details"><mat-icon>open_in_new</mat-icon></button></td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="equipmentsDisplayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: equipmentsDisplayedColumns;"></tr>
+                </table>
+
+                <p *ngIf="equipments.length === 0">No equipments details available for this product.</p>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>
+
+<div *ngIf="!isPartDeatilsAvailable">
+    <h1 style="text-align: center; margin-top: 20px;">Sorry, product with ID "{{ productId }}" not found.</h1>
+</div>

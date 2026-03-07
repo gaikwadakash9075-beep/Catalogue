@@ -1,0 +1,10 @@
+/* ==========================  part-Search-Form css  ============================= */
+.search-field {
+    width: 100%;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

@@ -1,0 +1,28 @@
+<div class="search-container">
+    <p class="dialog-close-btn">
+        <span style="font-size: 19px;"><strong>Search Product Deatils</strong></span>
+        <button mat-icon-button [mat-dialog-close]="true" color="primary"><mat-icon>close</mat-icon></button>
+    </p>
+    <mat-tab-group>
+        <mat-tab label="🔍 Part Search">
+            <div class="search-box">
+                <app-part-search></app-part-search>
+            </div>
+        </mat-tab>
+        <mat-tab label="📦 Multi-Part Search">
+            <div class="search-box">
+                <app-multipart-search></app-multipart-search>
+            </div>
+        </mat-tab>
+        <mat-tab label="⚙️ Attribute Search">
+            <div class="search-box">
+                <app-attribute-search></app-attribute-search>
+            </div>
+        </mat-tab>
+        <mat-tab label="🧩 Equipment Search">
+            <div class="search-box">
+                <app-equipment-search></app-equipment-search>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>

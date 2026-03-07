@@ -1,0 +1,6 @@
+<p>product-360 works!</p>
+
+<div class="viewer-container" (mousedown)="startDrag($event)" (mousemove)="onDrag($event)" (mouseup)="stopDrag()"
+    (mouseleave)="stopDrag()" (touchstart)="startDrag($event)" (touchmove)="onDrag($event)" (touchend)="stopDrag()"  (click)="onClick()" >
+    <img [src]="currentImage" alt="360 view" />
+</div>

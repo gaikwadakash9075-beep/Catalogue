@@ -1,0 +1,124 @@
+<div class="part-list-page">
+    <!-- Sidebar Filters -->
+    <aside class="filter-sidebar">
+        <h3>Refine Results</h3>
+        <button mat-stroked-button color="warn" class="reset-btn">Reset</button>
+        <mat-accordion multi>
+            <!-- Search Options -->
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Search Options</mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-checkbox>Global Search</mat-checkbox>
+                <mat-checkbox>Exact Match</mat-checkbox>
+            </mat-expansion-panel>
+
+            <!-- height -->
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Height</mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="outline" class="search-field">
+                    <mat-label>height</mat-label>
+                    <input matInput placeholder="Search with height" [(ngModel)]="heightMax" />
+                </mat-form-field>
+                <mat-slider min="0" max="500" step="0.01" tickInterval="0.01">
+                    <input matSliderStartThumb [(ngModel)]="heightMin">
+                    <input matSliderEndThumb [(ngModel)]="heightMax">
+                </mat-slider>
+                <div class="slider-values">
+                    <div> {{ innerDiameterMin }} mm - {{ innerDiameterMax }} mm</div>
+                    <div><button mat-icon-button color="primary" matTooltip="Search"><mat-icon>search</mat-icon></button></div>
+                </div>
+            </mat-expansion-panel>
+
+            <!-- Inner Diameter -->
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Inner Diameter</mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="outline" class="search-field">
+                    <mat-label>Inner Diameter</mat-label>
+                    <input matInput placeholder="Search Inner Diameter" [(ngModel)]="innerDiameterMax" />
+                </mat-form-field>
+                <mat-slider min="0" max="500" step="0.01" tickInterval="0.01">
+                    <input matSliderStartThumb [(ngModel)]="innerDiameterMin">
+                    <input matSliderEndThumb [(ngModel)]="innerDiameterMax">
+                </mat-slider>
+                <div class="slider-values">
+                    <div> {{ innerDiameterMin }} mm - {{ innerDiameterMax }} mm</div>
+                    <div><button mat-icon-button color="primary"
+                            matTooltip="Search"><mat-icon>search</mat-icon></button></div>
+                </div>
+            </mat-expansion-panel>
+
+            <!-- Outer Diameter -->
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Outer Diameter</mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-form-field appearance="outline" class="search-field">
+                    <mat-label>Outer Diameter</mat-label>
+                    <input matInput placeholder="Search Outer Dia" [(ngModel)]="outerDiameterMax" />
+                </mat-form-field>
+                <mat-slider min="0" max="500" step="0.01" tickInterval="0.01">
+                    <input matSliderStartThumb [(ngModel)]="outerDiameterMin">
+                    <input matSliderEndThumb [(ngModel)]="outerDiameterMax">
+                </mat-slider>
+                <div class="slider-values">
+                    <div>{{ outerDiameterMin }} mm - {{ outerDiameterMax }} mm</div>
+                    <div><button mat-icon-button color="primary"
+                            matTooltip="Search"><mat-icon>search</mat-icon></button></div>
+                </div>
+            </mat-expansion-panel>
+
+            <!-- Media Type -->
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Media Type</mat-panel-title>
+                </mat-expansion-panel-header>
+                <mat-checkbox>Safety</mat-checkbox>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+    </aside>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="results-header">
+            <h2>🔎 Search Results ({{ multiParts.length }})</h2>
+            <mat-form-field appearance="outline" class="sort-dropdown">
+                <mat-label>Sort By</mat-label>
+                <mat-select>
+                    <mat-option value="partAsc">Part Number - Ascending</mat-option>
+                    <mat-option value="partDesc">Part Number - Descending</mat-option>
+                    <mat-option value="name">Name</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="results-list">
+            <div class="result-card" *ngFor="let part of multiParts">
+                <!-- Image -->
+                <div class="result-image">
+                    <img [src]="part.productImageURL" alt="Part Image" />
+                </div>
+
+                <!-- Details -->
+                <div class="result-info">
+                    <h3 class="part-number">{{ part.partNumber | uppercase }}</h3>
+                    <p class="part-name">{{ part.partName }}</p>
+                    <p class="desc">{{ part.benefits }}</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="result-actions">
+                    <button mat-raised-button color="primary">Add to Quote</button>
+                    <!-- <button mat-stroked-button color="accent">Compare</button> -->
+                    <button mat-icon-button color="accent" (click)="goToPartDetails(part)"
+                        matTooltip="View Details"><mat-icon>open_in_new</mat-icon></button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

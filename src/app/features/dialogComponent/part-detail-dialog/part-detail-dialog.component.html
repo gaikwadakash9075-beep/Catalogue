@@ -1,0 +1,187 @@
+<h2 mat-dialog-title class="dialog-title">
+    {{ part ? 'Edit Part Details' : 'Create New Part' }}
+</h2>
+
+<mat-dialog-content [formGroup]="partDetailsForm" style="padding-top: 5px;" class="dialog-content">
+
+    <!-- 🖼️ Product Image Upload Section -->
+    <div class="image-upload-section">
+        <div class="image-preview">
+            <img *ngIf="previewUrl; else placeholder" [src]="previewUrl" alt="Product Image" />
+            <ng-template #placeholder>
+                <div class="placeholder">
+                    <mat-icon>image_not_supported</mat-icon>
+                    <span style="text-align: center;">No image selected</span>
+                </div>
+            </ng-template>
+        </div>
+
+        <div class="upload-controls">
+            <button mat-raised-button color="primary" (click)="fileInput.click()">
+                <mat-icon>upload</mat-icon> Upload Image
+            </button>
+            <input type="file" hidden #fileInput accept="image/*" (change)="onFileSelected($event)" />
+        </div>
+    </div>
+
+    <!-- 📄 PDF Upload Section -->
+    <div class="pidb-upload-section">
+        <mat-icon class="pidb-icon">picture_as_pdf</mat-icon>
+        <div class="pidb-upload-controls">
+            <button mat-raised-button color="accent" (click)="pidbInput.click()">
+                <mat-icon>upload_file</mat-icon> Upload PIDB PDF
+            </button>
+            <input type="file" hidden #pidbInput accept="application/pdf" (change)="onPIDBSelected($event)" />
+            <div *ngIf="PIDBFileName" class="pidb-file-name">
+                <mat-icon>description</mat-icon>
+                {{ PIDBFileName }}
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 Form Grid Starts -->
+    <div class="form-grid">
+        <!-- Part Number -->
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Part Number</mat-label>
+            <input matInput formControlName="partNumber" placeholder="Enter part name" />
+            <mat-icon matSuffix>build_circle</mat-icon>
+            <mat-error *ngIf="partDetailsForm.get('partNumber')?.invalid && partDetailsForm.get('partNumber')?.touched">
+                Part Number is required
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Basic Info -->
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Part Name</mat-label>
+            <input matInput formControlName="partName" placeholder="Enter part name" />
+            <mat-icon matSuffix>build_circle</mat-icon>
+            <mat-error *ngIf="partDetailsForm.get('partName')?.invalid && partDetailsForm.get('partName')?.touched">
+                Part name is required
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Benefits</mat-label>
+            <textarea matInput formControlName="benefits" placeholder="Enter key benefits" rows="2"></textarea>
+            <mat-icon matSuffix>verified</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Product Comment</mat-label>
+            <textarea matInput formControlName="productComment" placeholder="Add comment" rows="2"></textarea>
+            <mat-icon matSuffix>comment</mat-icon>
+        </mat-form-field>
+
+        <!-- Dimensions Section -->
+        <div class="section-header">
+            <mat-icon>straighten</mat-icon> Dimensions
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Height (mm)</mat-label>
+            <input matInput type="number" formControlName="height" />
+            <mat-icon matSuffix>height</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>length (mm)</mat-label>
+            <input matInput type="number" formControlName="length" />
+            <mat-icon matSuffix>Length</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Width (mm)</mat-label>
+            <input matInput type="number" formControlName="width" />
+            <mat-icon matSuffix>width_normal</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nominal Flow</mat-label>
+            <input matInput type="number" formControlName="nominal_Flow" />
+            <mat-icon matSuffix>water_drop</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Inlet Diameter</mat-label>
+            <input matInput type="number" formControlName="Inlet_Diameter" />
+            <mat-icon matSuffix>input</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Outlet Diameter</mat-label>
+            <input matInput type="number" formControlName="outlet_Diameter" />
+            <mat-icon matSuffix>output</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Outer Diameter</mat-label>
+            <input matInput type="number" formControlName="outer_Diameter" />
+            <mat-icon matSuffix>circle</mat-icon>
+        </mat-form-field>
+
+        <!-- Top/Bottom Caps -->
+        <div class="section-header">
+            <mat-icon>tune</mat-icon> Cap Dimensions
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Top Cap OD</mat-label>
+            <input matInput type="number" formControlName="top_Cap_OD" />
+            <mat-icon matSuffix>upload</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>CAP to CAP Height</mat-label>
+            <input matInput type="number" formControlName="CAP_to_CAP_Height" />
+            <mat-icon matSuffix>height</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Bottom Cap ID</mat-label>
+            <input matInput type="number" formControlName="bottom_Cap_ID" />
+            <mat-icon matSuffix>vertical_align_bottom</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Bottom Cap OD</mat-label>
+            <input matInput type="number" formControlName="bottom_Cap_OD" />
+            <mat-icon matSuffix>settings_input_composite</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Drain Diameter</mat-label>
+            <input matInput type="number" formControlName="drain_Diameter" />
+            <mat-icon matSuffix>filter_alt</mat-icon>
+        </mat-form-field>
+
+        <!-- Engine Info -->
+        <div class="section-header">
+            <mat-icon>engineering</mat-icon> Engine Information
+        </div>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Engine Make</mat-label>
+            <input matInput formControlName="engineMake" placeholder="e.g. Caterpillar" />
+            <mat-icon matSuffix>factory</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Engine Model</mat-label>
+            <input matInput formControlName="engineModel" placeholder="e.g. C7.1" />
+            <mat-icon matSuffix>model_training</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Thread Size</mat-label>
+            <input matInput formControlName="threadSize" placeholder="e.g. M20x1.5" />
+            <mat-icon matSuffix>data_object</mat-icon>
+        </mat-form-field>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-stroked-button color="warn" (click)="dialogRef.close()">Cancel</button>
+    <button *ngIf="part" mat-raised-button color="primary" [disabled]="partDetailsForm.invalid" (click)="savePartDetails()">Update</button>
+    <button *ngIf="!part" mat-raised-button color="primary" [disabled]="partDetailsForm.invalid" (click)="createPart()">Create</button>
+</mat-dialog-actions>

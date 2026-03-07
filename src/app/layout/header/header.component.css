@@ -1,0 +1,73 @@
+.toolbar {
+    height: 3.5rem !important;
+    background-color: #34587e;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    position: sticky;
+    top: 0px;
+    z-index: 10;
+    align-items: center;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-brand,
+.logo {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo {
+    filter: brightness(0) invert(1);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.right-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* .sidenav-container {
+    height: 100%;
+}
+
+.sidenav {
+    width: 250px;
+} */
+
+@media (max-width: 960px) {
+    
+    .nav-links {
+        display: none !important;
+    }
+
+    /* .right-actions {
+        display: none !important;
+    } */
+
+    .mobile-menu {
+        display: inline-flex !important;
+    }
+}

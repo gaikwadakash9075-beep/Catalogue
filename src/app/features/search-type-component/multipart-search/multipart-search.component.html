@@ -1,0 +1,11 @@
+<div class="multi-Part-search-Form-Container">
+    <form [formGroup]="multiSearchForm" (ngSubmit)="multiSearch()">
+        <div class="search-box">
+            <mat-form-field appearance="outline" class="search-field">
+                <mat-label>Multi Part Search</mat-label>
+                <input formControlName="partNumber" matInput placeholder="Multi Part Search With , Seperated" />
+                <button mat-icon-button [disabled]="!multiSearchForm.valid" matSuffix color="primary"><mat-icon>search</mat-icon></button>
+            </mat-form-field>
+        </div>
+    </form>
+</div>

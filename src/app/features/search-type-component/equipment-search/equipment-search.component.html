@@ -1,0 +1,20 @@
+<div class="equipment-form-container">
+    <form [formGroup]="equipSearchForm" (ngSubmit)="equipSearch()" class="form-box">
+        <div class="search-box">
+            <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Select Equipment</mat-label>
+                <mat-select formControlName="equipment" (selectionChange)="onEquipmentChange($event.value)">
+                    <mat-option *ngFor="let eq of equipmentList" [value]="eq">{{eq}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field *ngIf="filteredModels.length > 0" appearance="outline" class="form-field">
+                <mat-label>Select Model</mat-label>
+                <mat-select formControlName="model">
+                    <mat-option *ngFor="let model of filteredModels" [value]="model">{{model}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <button type="submit"  [mat-dialog-close]="true" [disabled]="!equipSearchForm.valid" mat-raised-button color="primary"><mat-label>Search</mat-label></button>
+    </form>
+</div>

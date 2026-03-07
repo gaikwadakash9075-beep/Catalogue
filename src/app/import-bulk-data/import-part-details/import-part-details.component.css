@@ -1,0 +1,234 @@
+.dialog-headline {
+    text-align: center;
+    font-weight: 600;
+    margin: 1rem 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.upload-card {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+}
+
+.upload-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-around;
+}
+
+.download-btn {
+    background: linear-gradient(45deg, #ff4081, #f50057);
+    color: #fff;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+}
+
+.file-input {
+    display: none;
+    /* hide native input */
+}
+
+.file-label {
+    padding: 0.6rem 1.2rem;
+    background: #1976d2;
+    color: #fff;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.file-label:hover {
+    background: #125ea9;
+}
+
+.file-name {
+    font-size: 0.9rem;
+    color: #666;
+    min-width: 8rem;
+    margin-left: 0.2rem;
+}
+
+.read-btn {
+    background: #43a047;
+    color: #fff;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.5rem;
+}
+
+/* upload Button CSS */
+.premium-upload-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white !important;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 6px 20px;
+    text-transform: none;
+    box-shadow: 0px 4px 10px rgba(118, 75, 162, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* Disabled state */
+.premium-upload-btn:disabled {
+    background: #ccc !important;
+    color: #666 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Button hover animation */
+.premium-upload-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    box-shadow: 0px 6px 14px rgba(118, 75, 162, 0.6);
+}
+
+/* Click animation */
+.premium-upload-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+
+/* Update Button CSS */
+.premium-update-btn {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff !important;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 28px;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(101, 62, 255, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glowing border on hover */
+.premium-update-btn::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #6a11cb, #2575fc, #ff6ec4, #7873f5);
+    z-index: 0;
+    filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: inherit;
+}
+
+.premium-update-btn:hover::before {
+    opacity: 1;
+}
+
+/* Button hover animation */
+.premium-update-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(101, 62, 255, 0.6);
+}
+
+/* Click animation */
+.premium-update-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Disabled state */
+.premium-update-btn:disabled {
+    background: #ccc !important;
+    color: #666 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* css for table  */
+.table-wrapper {
+    margin-top: 1.5rem;
+    max-height: 60vh;
+    overflow-x: auto;
+    border-radius: 0.4rem;
+    background: #fff;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    padding-left: 0.1rem;
+}
+
+.full-width-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mat-mdc-header-row {
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364) !important;
+    position: sticky;
+    top: 0px;
+}
+
+/* header cell text */
+.mat-mdc-header-cell {
+    color: #fff !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem !important;
+}
+
+/* body cells */
+td.mat-mdc-cell {
+    padding: 0.6rem 1rem !important;
+    border-bottom: 1px solid #cac8c8 !important;
+    font-size: 0.95rem !important;
+    color: #333 !important;
+}
+
+/* row hover */
+.mat-mdc-row:hover {
+    background-color: #d8e7fa !important;
+    transition: background 0.3s ease !important;
+}
+
+/* Responsive: stack on mobile */
+@media (max-width: 48em) {
+
+    /* ~768px */
+    .upload-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .file-label,
+    .download-btn,
+    .read-btn,
+    .premium-upload-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .table-wrapper {
+        padding: 0.5rem;
+        max-height: 50vh;
+    }
+
+    .full-width-table {
+        min-width: 100%;
+    }
+
+    th.mat-mdc-header-cell,
+    td.mat-mdc-cell {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.85rem !important;
+    }
+}

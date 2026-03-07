@@ -1,0 +1,11 @@
+<a mat-list-item [routerLink]="item.route" *ngIf="!item.status" class="menu-list-item"  [ngClass]="item.displayName.toLowerCase()" (click)="toggleExpand()">
+    <mat-icon class="routeDisplayIcon">{{ item.iconName }}</mat-icon>
+    <span class="routeDisplayName">{{ item.displayName }}</span>
+    <span fxFlex></span>
+    <mat-icon class="routeDisplayIcon" *ngIf="item.children" [ngClass]="{'expanded': expanded}">
+        expand_more
+    </mat-icon>
+</a>
+<div class="appmenulistitem" *ngIf="expanded">
+    <app-menu-list-item *ngFor="let child of item.children" [item]="child" (menuItemClick)="menuItemClick.emit()"></app-menu-list-item>
+</div>

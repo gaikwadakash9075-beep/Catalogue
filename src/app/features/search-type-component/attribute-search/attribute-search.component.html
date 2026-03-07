@@ -1,0 +1,20 @@
+<div class="attribute-form-container">
+    <form [formGroup]="attrForm" (ngSubmit)="attributeSearch()" class="form-box">
+        <div class="search-box">
+            <mat-form-field appearance="outline" class="form-field">
+                <mat-label>Select Prodcut Type</mat-label>
+                <mat-select formControlName="prodcutType" (selectionChange)="onAttributeChange($event.value)">
+                    <mat-option *ngFor="let eq of attributeList" [value]="eq">{{eq}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field *ngIf="filteredModels.length > 0" appearance="outline" class="form-field">
+                <mat-label>Select Height</mat-label>
+                <mat-select formControlName="height">
+                    <mat-option *ngFor="let model of filteredModels" [value]="model">{{model}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <button type="submit" [mat-dialog-close]="true" [disabled]="!attrForm.valid" mat-raised-button color="primary"><mat-label>Search</mat-label></button>
+    </form>
+</div>

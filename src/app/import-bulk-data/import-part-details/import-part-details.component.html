@@ -1,0 +1,168 @@
+<h2 class="dialog-headline">📦 Part Detail - Bulk Upload</h2>
+<mat-card class="upload-card">
+    <div class="upload-actions">
+        <!-- Download Button -->
+        <button mat-raised-button color="primary" (click)="download()" class="download-btn">
+            Download Format
+        </button>
+
+        <!-- File Upload -->
+        <div>
+            <input type="file" id="fileInput" class="file-input" (change)="onFileSelected($event)" [(ngModel)]="file" />
+            <label for="fileInput" class="file-label">Choose File</label>
+            <span class="file-name">{{ selectedFileName || "No file chosen" }}</span>
+        </div>
+
+        <!-- Read Data -->
+        <button mat-raised-button color="accent" (click)="convertFile()" [disabled]="!file" matTooltip="Read data from file" class="read-btn"> Read Data</button>
+
+        <!-- Upload Data -->
+        <button mat-raised-button (click)="upload()" [disabled]="!file" matTooltip="Upload Part Details" class="premium-upload-btn">Upload Data</button>
+
+        <!-- Update Data -->
+        <button mat-raised-button (click)="bulkUpdate()" [disabled]="!file" matTooltip="Update Part Details" class="premium-update-btn">Update Data</button>
+    </div>
+</mat-card>
+
+<div class="mat-elevation-z8 table-wrapper">
+    <table mat-table [dataSource]="dataSource" class="full-width-table" matSort>
+
+        <!-- Sr No Column -->
+        <ng-container matColumnDef="srno">
+            <th mat-header-cell *matHeaderCellDef class="table-header">Sr_No</th>
+            <td mat-cell *matCellDef="let element">{{dataSource.filteredData.indexOf(element) + 1}}</td>
+        </ng-container>
+
+        <!-- Part Number Column -->
+        <ng-container matColumnDef="partNumber">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Part_Number</th>
+            <td mat-cell *matCellDef="let row"> <span style="color:#212121; font-size:18px;">⚙️</span>
+                {{row.partNumber}}</td>
+        </ng-container>
+
+        <!-- Part Name Column -->
+        <ng-container matColumnDef="partName">
+            <th mat-header-cell *matHeaderCellDef class="table-header">Part_Name</th>
+            <td mat-cell *matCellDef="let element">{{element.partName}}</td>
+        </ng-container>
+
+        <!-- Benefits Column -->
+        <ng-container matColumnDef="benefits">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Benefits</th>
+            <td mat-cell *matCellDef="let row">{{row.benefits}}</td>
+        </ng-container>
+
+        <!-- productComment Column -->
+        <ng-container matColumnDef="productComment">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Product_Comment</th>
+            <td mat-cell *matCellDef="let row">{{row.productComment}}</td>
+        </ng-container>
+
+        <!-- productImageURL Column -->
+        <ng-container matColumnDef="productImageURL">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Product_Image_Path</th>
+            <td mat-cell *matCellDef="let row">{{row.productImageURL}}</td>
+        </ng-container>
+
+        <!-- PIDB Column -->
+        <ng-container matColumnDef="PIDB">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">PIDB_Path</th>
+            <td mat-cell *matCellDef="let row">{{row.PIDB}}</td>
+        </ng-container>
+
+        <!-- height Column -->
+        <ng-container matColumnDef="height">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Height</th>
+            <td mat-cell *matCellDef="let row">{{row.height}}</td>
+        </ng-container>
+
+        <!-- length Column -->
+        <ng-container matColumnDef="length">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">length</th>
+            <td mat-cell *matCellDef="let row">{{row.length}}</td>
+        </ng-container>
+
+        <!-- width Column -->
+        <ng-container matColumnDef="width">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">width</th>
+            <td mat-cell *matCellDef="let row">{{row.width}}</td>
+        </ng-container>
+
+        <!-- nominal_Flow Column -->
+        <ng-container matColumnDef="nominal_Flow">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Nominal_Flow</th>
+            <td mat-cell *matCellDef="let row">{{row.nominal_Flow}}</td>
+        </ng-container>
+
+        <!-- outer_Diameter Column -->
+        <ng-container matColumnDef="outer_Diameter">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Outer_Diameter</th>
+            <td mat-cell *matCellDef="let row">{{row.outer_Diameter}}</td>
+        </ng-container>
+
+        <!-- Inlet_Diameter Column -->
+        <ng-container matColumnDef="Inlet_Diameter">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Inlet_Diameter</th>
+            <td mat-cell *matCellDef="let row">{{row.Inlet_Diameter}}</td>
+        </ng-container>
+
+        <!-- outlet_Diameter Column -->
+        <ng-container matColumnDef="outlet_Diameter">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Outlet_Diameter</th>
+            <td mat-cell *matCellDef="let row">{{row.outlet_Diameter}}</td>
+        </ng-container>
+
+        <!-- drain_Diameter Column -->
+        <ng-container matColumnDef="drain_Diameter">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Drain_Diameter</th>
+            <td mat-cell *matCellDef="let row">{{row.drain_Diameter}}</td>
+        </ng-container>
+
+        <!-- bottom_Cap_ID Column -->
+        <ng-container matColumnDef="bottom_Cap_ID">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Bottom_Cap_ID</th>
+            <td mat-cell *matCellDef="let row">{{row.bottom_Cap_ID}}</td>
+        </ng-container>
+
+        <!-- bottom_Cap_OD Column -->
+        <ng-container matColumnDef="bottom_Cap_OD">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Bottom_Cap_OD</th>
+            <td mat-cell *matCellDef="let row">{{row.bottom_Cap_OD}}</td>
+        </ng-container>
+
+        <!-- top_Cap_OD Column -->
+        <ng-container matColumnDef="top_Cap_OD">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Top_Cap_OD</th>
+            <td mat-cell *matCellDef="let row">{{row.top_Cap_OD}}</td>
+        </ng-container>
+
+        <!-- CAP_to_CAP_Height Column -->
+        <ng-container matColumnDef="CAP_to_CAP_Height">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">CAP_to_CAP_Height</th>
+            <td mat-cell *matCellDef="let row">{{row.CAP_to_CAP_Height}}</td>
+        </ng-container>
+
+        <!-- threadSize Column -->
+        <ng-container matColumnDef="threadSize">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">Thread_Size</th>
+            <td mat-cell *matCellDef="let row">{{row.threadSize}}</td>
+        </ng-container>
+
+        <!-- engineMake Column -->
+        <ng-container matColumnDef="engineMake">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">EngineMake</th>
+            <td mat-cell *matCellDef="let row">{{row.engineMake}}</td>
+        </ng-container>
+
+        <!-- engineModel Column -->
+        <ng-container matColumnDef="engineModel">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">EngineModel</th>
+            <td mat-cell *matCellDef="let row">{{row.engineModel}}</td>
+        </ng-container>
+
+        <!-- Header and Row Declarations sticky: true-->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+</div>

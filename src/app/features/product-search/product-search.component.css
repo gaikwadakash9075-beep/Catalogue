@@ -1,0 +1,60 @@
+ /* .search-container {
+     background: #f9fafc;
+     border-radius: 16px;
+     padding: 1.5rem;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+     max-width: 900px;
+     margin: auto;
+ }
+
+ mat-tab-group {
+     margin-bottom: 1rem;
+     background: #fff;
+     border-radius: 12px;
+     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+ }
+
+ .mat-mdc-tab {
+     font-weight: 600;
+     font-size: 0.95rem;
+ }
+
+ .search-box {
+     display: flex;
+     justify-content: center;
+ }
+
+ .search-field {
+     width: 100%;
+     max-width: 700px;
+     background: white;
+     border-radius: 12px;
+ }
+
+ button:hover {
+     background: #e65c00;
+ } */
+
+ .search-container {
+     background: #f9fafc;
+     border-radius: 16px;
+     padding: 1.5rem;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+     max-width: 900px;
+     margin: auto;
+ }
+
+ .search-box {
+     margin-top: 15px;
+ }
+
+ .dialog-close-btn {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+  button:hover {
+     background: lightslategray;
+     color: red;
+ }

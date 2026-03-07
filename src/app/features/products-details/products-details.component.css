@@ -1,0 +1,389 @@
+/* =====================  product-details-container CSS  ========================= */
+.product-details-container {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =================  Top-Part-Card-details CSS =================== */
+.part-card {
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.0);
+    transition: transform 0.3s;
+}
+
+.part-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.part-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.part-image img {
+    max-width: 400px;
+    max-height: 400px;
+    border-radius: 12px;
+    mix-blend-mode: multiply;
+}
+
+.part-details {
+    flex: 2 1 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.part-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.part-benefits,
+.part-comment {
+    font-size: 0.95rem;
+    color: #34495e;
+}
+
+.part-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.part-actions .action-btn {
+    min-width: 140px;
+}
+
+.part-actions .quote-btn {
+    background-color: #6c5ce7;
+    color: #fff;
+    border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .part-card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .part-image img {
+        max-width: 320px;
+        mix-blend-mode: multiply;
+    }
+
+    .part-details {
+        text-align: center;
+    }
+
+    .part-details .part-actions {
+        justify-content: center;
+    }
+}
+
+/* ==================== mat-tab-group CSS ======================== */
+mat-tab-group {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* ==================== Related-Parts CSS ======================== */
+.related-parts-container {
+    padding: 16px;
+}
+
+.related-parts-container .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #222;
+}
+
+/* Horizontal scroll wrapper */
+.related-parts-container .related-scroll {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+.related-parts-container .related-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.related-parts-container .related-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+/* Card style */
+.related-parts-container .related-item {
+    min-width: 200px;
+    max-width: 220px;
+    height: 120px;
+    /* 👈 fixed compact height */
+    flex: 0 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 👈 center vertically */
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.related-parts-container .related-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Icon */
+.related-parts-container .related-item .part-icon {
+    background: linear-gradient(135deg, #42a5f5, #1e88e5);
+    color: white;
+    font-size: 20px;
+    width: 25px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 6px rgba(66, 165, 245, 0.4);
+}
+
+/* Text */
+.related-parts-container .related-item .part-details h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111;
+}
+
+.related-parts-container .related-item .part-details .part-number {
+    font-size: 14px;
+    color: #666;
+}
+
+
+/* ================= Part Attributes Tab CSS ==========================*/
+.attribute-table-container {
+    margin-top: 20px;
+}
+
+.attribute-table-container h3 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.attributes-table {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.mat-header-cell {
+    font-weight: 600;
+    background-color: #f5f5f5;
+}
+
+.mat-cell,
+.mat-header-cell {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.mat-row:hover {
+    background-color: #f9f9f9;
+}
+
+
+/* =================  Cross-Reference Tab-css ==========================*/
+.cross-reference-container {
+    height: 400px;
+    margin-top: 10px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.search-field {
+    width: 350px;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* =================  Cross-Reference Mobile view CSS==========================*/
+.cross-Ref-mobile-view {
+    display: none;
+}
+
+@media (max-width: 820px) {
+    .cross-reference-table {
+        display: none;
+    }
+
+    .cross-Ref-mobile-view {
+        display: block;
+    }
+
+    /* Stack content vertically */
+    .crossRef-panel-content {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .crossRef-content-item {
+        width: 100%;
+        padding: 6px 0;
+        position: relative;
+    }
+
+
+    /* Add labels dynamically */
+    .crossRef-content-item:nth-child(1)::before {
+        content: "Manufacturer: ";
+        font-weight: bold;
+    }
+
+    .crossRef-content-item:nth-child(2)::before {
+        content: "Manufacturer Part Number: ";
+        font-weight: bold;
+    }
+
+    .crossRef-content-item:nth-child(3)::before {
+        content: "Notes: ";
+        font-weight: bold;
+    }
+}
+
+
+/* ================= Equipment Tab CSS ==========================*/
+.equipment-container {
+    height: 400px;
+    margin-top: 10px;
+}
+
+.equipment-header-row {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.equipments-mobile-view {
+    display: none;
+}
+
+/* .panel-header {
+    display: flex;
+    justify-content: space-between;
+} */
+
+/* .panel-content {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+} */
+
+.header-item {
+    /* Equal width for all headers */
+    flex: 1;
+    font-weight: bold;
+    text-align: left;
+    padding-right: 18px;
+}
+
+.content-item {
+    /* Match header width */
+    flex: 1;
+    text-align: left;
+    padding-right: 20px;
+}
+
+.view-link {
+    color: #1976d2;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* ================= Equipment Tab Responsive CSS ==========================*/
+@media (max-width: 820px) {
+    .equipments-table {
+        display: none;
+    }
+
+    .equipments-mobile-view {
+        display: block;
+    }
+
+    /* Stack content vertically */
+    .panel-content {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .content-item {
+        width: 100%;
+        padding: 6px 0;
+        position: relative;
+    }
+
+
+    /* Add labels dynamically */
+    .content-item:nth-child(1)::before {
+        content: "Engine Make: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(2)::before {
+        content: "Engine-Model: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(3)::before {
+        content: "Equipment: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(4)::before {
+        content: "Equipment_Type: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(5)::before {
+        content: "engine_Emission_Norms: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(6)::before {
+        content: "Qty_Per_Equipment: ";
+        font-weight: bold;
+    }
+
+    .content-item:nth-child(7)::before {
+        content: "View Parts: ";
+        font-weight: bold;
+    }
+}

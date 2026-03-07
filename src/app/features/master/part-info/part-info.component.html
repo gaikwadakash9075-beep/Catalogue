@@ -1,0 +1,118 @@
+<div class="part-info-wrapper">
+    <div class="toolbar">
+        <h1 class="title">Parts Information</h1>
+
+        <div class="toolbar-actions">
+            <mat-form-field appearance="outline" class="search-box">
+                <mat-label style="color: white;">Search Parts</mat-label>
+                <input matInput style="color: white;" placeholder="Search by part number" [(ngModel)]="searchText"
+                    (input)="filterParts()" />
+                <button style="color: red;" mat-icon-button matSuffix *ngIf="searchText" (click)="clearFilterParts()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" class="add-btn" (click)="addNewPart()">
+                <mat-icon>add</mat-icon> Add Part
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading parts...</p>
+    </div>
+
+    <div *ngIf="!loading && parts.length === 0" class="empty">
+        <p>No parts found.</p>
+    </div>
+
+    <div class="parts-grid" *ngIf="!loading && parts.length > 0">
+        <div class="part-tile" *ngFor="let part of filteredParts">
+
+            <div class="header-left">
+                <img class="part-thumb" *ngIf="part.productImageURL" [src]="imageBaseURL+part.productImageURL"
+                    alt="{{ part.partName }}">
+                <img class="part-thumb" *ngIf="!part.productImageURL"
+                    src="../../../../assets/images/imagenotavailable.png" alt="{{ part.partName }}">
+
+                <div class="header" style="margin-top: 10px;">
+                    <h3>{{ part.partName | uppercase }}</h3>
+                    <span class="part-number"
+                        style="display: flex; justify-content: center; align-items: center;"><mat-icon
+                            style="font-size: 20px;">settings</mat-icon> {{ part.partNumber | uppercase }}</span>
+                </div>
+            </div>
+
+            <div class="meta">
+                <div *ngIf="part.height !== null && part.height !== ''">
+                    <strong>Height: </strong> {{ part.height }} mm
+                </div>
+                <div *ngIf="part.length !== null && part.length !== ''">
+                    <strong>Length: </strong> {{ part.length }} mm
+                </div>
+                <div *ngIf="part.width !== null && part.width !== ''">
+                    <strong>Width: </strong> {{ part.width }} mm
+                </div>
+                <div *ngIf="part.nominal_Flow !== null && part.nominal_Flow !== ''">
+                    <strong>Nominal Flow: </strong> {{part.nominal_Flow }} LPM
+                </div>
+                <div *ngIf="part.outer_Diameter !== null && part.outer_Diameter !== ''">
+                    <strong>Outer Diameter: </strong>{{ part.outer_Diameter }} mm
+                </div>
+                <div *ngIf="part.Inlet_Diameter !== null && part.Inlet_Diameter !== ''">
+                    <strong>Inlet Diameter: </strong>{{ part.Inlet_Diameter }} mm
+                </div>
+                <div *ngIf="part.outlet_Diameter !== null && part.outlet_Diameter !== ''">
+                    <strong>Outlet Diameter: </strong> {{ part.outlet_Diameter }} mm
+                </div>
+                <div *ngIf="part.drain_Diameter !== null && part.drain_Diameter !== ''">
+                    <strong>Drain Diameter: </strong>{{ part.drain_Diameter }} mm
+                </div>
+                <div *ngIf="part.bottom_Cap_ID !== null && part.bottom_Cap_ID !== ''">
+                    <strong>Bottom Cap ID: </strong> {{ part.bottom_Cap_ID }} mm
+                </div>
+                <div *ngIf="part.bottom_Cap_OD !== null && part.bottom_Cap_OD !== ''">
+                    <strong>Bottom Cap OD: </strong> {{ part.bottom_Cap_OD }} mm
+                </div>
+                <div *ngIf="part.top_Cap_OD !== null && part.top_Cap_OD !== ''">
+                    <strong>Top Cap OD: </strong> {{part.top_Cap_OD }} mm
+                </div>
+                <div *ngIf="part.CAP_to_CAP_Height !== null && part.CAP_to_CAP_Height !== ''">
+                    <strong>CAP To CAP Height: </strong> {{ part.CAP_to_CAP_Height }} mm
+                </div>
+                <div *ngIf="part.threadSize !== null && part.threadSize !== ''">
+                    <strong>Thread Size: </strong> {{ part.threadSize | uppercase }}
+                </div>
+                <div *ngIf="part.engineMake !== null && part.engineMake !== ''">
+                    <strong>Engine Make: </strong> {{ part.engineMake }}
+                </div>
+                <div *ngIf="part.engineModel !== null && part.engineModel !== ''">
+                    <strong>Engine Model: </strong> {{ part.engineModel }}
+                </div>
+                <div *ngIf="part.productComment !== null && part.productComment !== ''">
+                    <strong>Product Comment: </strong> {{ part.productComment }}
+                </div>
+                <div *ngIf="part.benefits !== null && part.benefits !== ''">
+                    <strong>Benefits: </strong> {{ part.benefits }}
+                </div>
+                <div *ngIf="part.PIDB !== null && part.PIDB !== ''">
+                    <a mat-stroked-button color="accent" [href]="imageBaseURL + part.PIDB" target="_blank">
+                        <mat-icon>picture_as_pdf</mat-icon> View PIDB
+                    </a>
+                </div>
+            </div>
+
+            <div class="status-row">
+                <!-- <span class="status" [class.active]="part.status === 'Active'">
+                    {{ part.status }}
+                </span> -->
+                <span class="updated">Updated: {{ part.updatedAt | date }}</span>
+                <button mat-icon-button color="accent" matTooltip="Edit Part" (click)="updatePartDeatil(part)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
